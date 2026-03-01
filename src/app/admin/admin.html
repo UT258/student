@@ -1,0 +1,81 @@
+<div class="app-container">
+<!-- SIDEBAR -->
+<aside class="sidebar" [class.closed]="!isSidebarOpen">
+<div class="sidebar-header">
+<div class="hamburger"
+        (click)="toggleSidebar(); $event.stopPropagation()">
+     ☰
+</div>
+<span class="logo-text" *ngIf="isSidebarOpen">
+     EduSmart
+</span>
+</div>
+<nav>
+<a routerLink="/admin/dashboard" routerLinkActive="active" class="menu-item">
+<i class="fa-solid fa-gauge"></i>
+<span *ngIf="isSidebarOpen">Home</span>
+</a>
+<a routerLink="/admin/courses" routerLinkActive="active" class="menu-item">
+<i class="fa-solid fa-book"></i>
+<span *ngIf="isSidebarOpen">Courses</span>
+</a>
+<a routerLink="/admin/enrollments" routerLinkActive="active" class="menu-item">
+<i class="fa-solid fa-user-graduate"></i>
+<span *ngIf="isSidebarOpen">Enrollments</span>
+</a>
+<a routerLink="/admin/assessments" routerLinkActive="active" class="menu-item">
+<i class="fa-solid fa-clipboard-check"></i>
+<span *ngIf="isSidebarOpen">Quiz</span>
+</a>
+<a routerLink="/admin/reports" routerLinkActive="active" class="menu-item">
+<i class="fa-solid fa-chart-line"></i>
+<span *ngIf="isSidebarOpen">Reports</span>
+</a>
+</nav>
+</aside>
+<!-- MAIN CONTENT -->
+<div class="main-content">
+<!-- HEADER -->
+<header class="header" (click)="closeDropdown()">
+<!-- LEFT -->
+<div class="header-left">
+
+<span class="title" ><b><i>ADMIN DASHBOARD</i></b></span>
+</div>
+<!-- RIGHT -->
+<div class="profile-container">
+<div class="profile-icon"
+            (click)="toggleDropdown($event)">
+         {{ user?.name?.charAt(0) }}
+</div>
+<!-- DROPDOWN -->
+<div class="dropdown" *ngIf="isDropdownOpen">
+     <div class="profile-info">
+          <div class="avatar">
+               {{ user?.name ? user?.name?.charAt(0) : '?' }}
+          </div>
+          <div>
+               <h4>{{ user?.name || 'Unknown User' }}</h4>
+               <p *ngIf="user?.email">{{ user?.email }}</p>
+               <span *ngIf="user?.role">{{ user?.role }}</span>
+          </div>
+     </div>
+     <hr />
+     <div class="dropdown-item logout" (click)="logout()">
+          Logout
+     </div>
+</div>
+</div>
+</header>
+<!-- PAGE CONTENT -->
+<div class="page-content">
+<router-outlet></router-outlet>
+
+</div>
+<!-- FOOTER -->
+<footer class="footer">
+     © 2025 EduSmart | Digital Learning & Assessment System
+</footer>
+</div>
+</div>
+

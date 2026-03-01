@@ -1,0 +1,77 @@
+<div class="dashboard-wrapper">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Enrollment Management</h1>
+      <p>Monitor student enrollments across all courses</p>
+    </div>
+  </header>
+
+  <section class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon total-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="metric-data">
+        <span class="metric-label">Total Enrollments</span>
+        <h3 class="metric-value">{{ totalEnrollments }}</h3>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon active-icon">
+        <i class="fas fa-user-check"></i>
+      </div>
+      <div class="metric-data">
+        <span class="metric-label">Active</span>
+        <h3 class="metric-value">{{ activeCount }}</h3>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon completed-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="metric-data">
+        <span class="metric-label">Completed</span>
+        <h3 class="metric-value">{{ completedCount }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-card">
+    <div class="card-toolbar">
+       <div class="search-box">
+         <i class="fas fa-search"></i>
+         <input type="text" placeholder="Search by student or course...">
+       </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="minimal-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Enrollment Date</th>
+            <th class="text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let enrollment of enrollments">
+            <td class="student-cell">
+              <div class="avatar">{{ enrollment.studentName.charAt(0) }}</div>
+              <span>{{ enrollment.studentName }}</span>
+            </td>
+            <td>{{ enrollment.courseName }}</td>
+            <td class="date-text">{{ enrollment.enrolledDate | date:'dd MMM yyyy' }}</td>
+            <td class="text-center">
+              <span class="pill-badge" [ngClass]="enrollment.status.toLowerCase()">
+                {{ enrollment.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

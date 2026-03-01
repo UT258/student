@@ -1,0 +1,43 @@
+<section class="chat-page">
+  <h2>Chat with Instructor</h2>
+
+  <p class="user-row">Logged in as: <strong>{{ studentName }}</strong> (ID: {{ studentId || 'N/A' }})</p>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="chat-open-row">
+    <input
+      type="number"
+      min="1"
+      placeholder="Enter instructor ID"
+      [(ngModel)]="instructorIdInput"
+    />
+    <button (click)="openConversation()">Open Chat</button>
+  </div>
+
+  <div class="chat-window" *ngIf="activeInstructorId">
+    <h3>Conversation with Instructor #{{ activeInstructorId }}</h3>
+
+    <div class="messages">
+      <div
+        class="message"
+        *ngFor="let message of messages"
+        [class.mine]="message.senderRole === 'student'"
+      >
+        <p>{{ message.message }}</p>
+        <small>{{ message.timestamp | date:'short' }}</small>
+      </div>
+      <p *ngIf="messages.length === 0" class="empty">No messages yet. Start the conversation.</p>
+    </div>
+
+    <div class="send-row">
+      <input
+        type="text"
+        placeholder="Type your message"
+        [(ngModel)]="newMessage"
+        (keyup.enter)="sendMessage()"
+      />
+      <button (click)="sendMessage()">Send</button>
+    </div>
+  </div>
+</section>

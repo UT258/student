@@ -1,0 +1,106 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+ 
+/* Topbar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 56px;
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  /* keep topbar above overlay so the hamburger remains clickable */
+  z-index: 1300;
+}
+ 
+.menu-btn {
+  font-size: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-right: 16px;
+  position: relative;
+  z-index: 1301; /* keep button above overlay so clicking toggles reliably */
+}
+ 
+.title {
+  font-size: 18px;
+  font-weight: 600;
+}
+ 
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: linear-gradient(180deg, #0f3d3e, #145a5b);
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1200;
+}
+ 
+.sidebar.open {
+  left: 0;
+}
+ 
+.logo {
+  margin-bottom: 24px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 8px 0 8px 4px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+ 
+/* Sidebar links */
+.sidebar a {
+  display: block;
+  padding: 10px;
+  margin-bottom: 6px;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+ 
+.sidebar a:hover {
+  background: rgba(255,255,255,0.15);
+}
+ 
+/* Logout */
+.logout {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  background: #e74c3c;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+ 
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1100;
+}
+ 
+/* Main content */
+.main {
+  margin-top: 56px;
+  padding: 20px;
+}
+ 

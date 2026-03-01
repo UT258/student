@@ -1,0 +1,25 @@
+<!-- Top Bar -->
+<header class="topbar">
+  <button class="menu-btn" (click)="toggleSidebar()">☰</button>
+  <span class="title">Instructor Dashboard</span>
+</header>
+
+<!-- Sidebar Drawer -->
+<nav class="sidebar" [class.open]="sidebarOpen">
+  <h2 class="logo">EduSmart</h2>
+
+  <a routerLink="/instructor/profile" (click)="closeSidebar()">Profile</a>
+  <a routerLink="/instructor/courses" (click)="closeSidebar()">Courses</a>
+  <a routerLink="/instructor/leave-requests" (click)="closeSidebar()">Leave Requests</a>
+  <a routerLink="/instructor/chat" (click)="closeSidebar()">Chat</a>
+
+  <button class="logout" (click)="logout()">Logout</button>
+</nav>
+
+<!-- Dark Overlay -->
+<div class="overlay" *ngIf="sidebarOpen" (click)="closeSidebar()"></div>
+
+<!-- Main Page -->
+<main class="main">
+  <router-outlet></router-outlet>
+</main>

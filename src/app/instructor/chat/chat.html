@@ -1,0 +1,65 @@
+<section class="chat-page">
+  <h2>Student Messages</h2>
+
+  <p class="user-row">Logged in as: <strong>{{ instructorName }}</strong> (ID: {{ instructorId || 'N/A' }})</p>
+
+  <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="chat-layout" *ngIf="instructorId">
+    <aside class="conversation-list">
+      <h3>Conversations</h3>
+
+      <div class="manual-open">
+        <input
+          type="number"
+          min="1"
+          placeholder="Student ID"
+          [(ngModel)]="manualStudentId"
+        />
+        <button (click)="openManualConversation()">Open</button>
+      </div>
+
+      <button
+        class="conversation-item"
+        *ngFor="let conversation of conversations"
+        [class.active]="conversation.studentId === selectedStudentId"
+        (click)="selectConversation(conversation.studentId)"
+      >
+        <strong>Student #{{ conversation.studentId }}</strong>
+        <span>{{ conversation.lastMessage }}</span>
+        <small>{{ conversation.lastTimestamp | date:'short' }}</small>
+      </button>
+
+      <p *ngIf="conversations.length === 0" class="empty">No messages from students yet.</p>
+    </aside>
+
+    <section class="chat-window">
+      <h3 *ngIf="selectedStudentId; else chooseStudent">Chat with Student #{{ selectedStudentId }}</h3>
+      <ng-template #chooseStudent>
+        <h3>Select a student to start chatting</h3>
+      </ng-template>
+
+      <div class="messages" *ngIf="selectedStudentId">
+        <div
+          class="message"
+          *ngFor="let message of messages"
+          [class.mine]="message.senderRole === 'instructor'"
+        >
+          <p>{{ message.message }}</p>
+          <small>{{ message.timestamp | date:'short' }}</small>
+        </div>
+        <p *ngIf="messages.length === 0" class="empty">No messages yet.</p>
+      </div>
+
+      <div class="send-row" *ngIf="selectedStudentId">
+        <input
+          type="text"
+          placeholder="Type your message"
+          [(ngModel)]="newMessage"
+          (keyup.enter)="sendMessage()"
+        />
+        <button (click)="sendMessage()">Send</button>
+      </div>
+    </section>
+  </div>
+</section>
